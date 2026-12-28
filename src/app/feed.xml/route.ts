@@ -1,4 +1,4 @@
-import { getProjects } from "@/lib/projects";
+import { getProjectPath, getProjects } from "@/lib/projects";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
 
 function escapeXml(value: string): string {
@@ -11,26 +11,30 @@ function escapeXml(value: string): string {
 }
 
 export function GET() {
-  const projects = getProjects()
-    .slice(0, 20)
-    .map((project) => {
-      const repoUrl = project.repoUrl;
-      return `<item>
+  const listed = getProjects().slice(0, 20);
+  const lastBuildDate = listed[0]
+    ? `\n    <lastBuildDate>${new Date(listed[0].addedOn).toUTCString()}</lastBuildDate>`
+    : "";
+  const projects = listed.map((project) => {
+    const projectUrl = `${siteUrl}${getProjectPath(project)}`;
+    return `<item>
         <title>${escapeXml(project.name)}</title>
-        <link>${escapeXml(repoUrl)}</link>
-        <guid>${escapeXml(repoUrl)}</guid>
+        <link>${escapeXml(projectUrl)}</link>
+        <guid>${escapeXml(projectUrl)}</guid>
         <description>${escapeXml(project.description)}</description>
         <pubDate>${new Date(project.addedOn).toUTCString()}</pubDate>
     </item>`;
-    });
+  });
 
   return new Response(
     `<?xml version="1.0" encoding="UTF-8" ?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(siteName)}</title>
     <description>${escapeXml(siteDescription)}</description>
     <link>${escapeXml(siteUrl)}</link>
+    <atom:link href="${escapeXml(siteUrl)}/feed.xml" rel="self" type="application/rss+xml" />
+    <language>en-gb</language>${lastBuildDate}
     ${projects.join("\n")}
   </channel>
 </rss>`,
