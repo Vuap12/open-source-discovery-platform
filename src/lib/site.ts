@@ -18,6 +18,19 @@ export const sharedOpenGraph = {
   type: "website",
 } as const;
 
+// A page's `alternates` replaces the layout's whole object, so pages that
+// set their own canonical spread this in to keep the feed link.
+export const feedAlternates = {
+  types: {
+    "application/rss+xml": [
+      {
+        url: "/feed.xml",
+        title: `${siteName} RSS Feed`,
+      },
+    ],
+  },
+};
+
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
