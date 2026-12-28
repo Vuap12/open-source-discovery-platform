@@ -1,6 +1,11 @@
 "use client";
 
-import { helpTypeLabels, helpTypes } from "@/lib/listingRules";
+import {
+  helpTypeLabels,
+  helpTypes,
+  maxProjectDescriptionLength,
+  maxProjectNameLength,
+} from "@/lib/listingRules";
 
 export function SubmitProjectForm() {
   return (
@@ -17,6 +22,7 @@ export function SubmitProjectForm() {
           type="text"
           name="name"
           placeholder="Project Name"
+          maxLength={maxProjectNameLength}
           className="border p-2"
         />
         <label htmlFor="repoUrl" className="font-bold">
@@ -36,6 +42,7 @@ export function SubmitProjectForm() {
           id="description"
           name="description"
           placeholder="Project Description"
+          maxLength={maxProjectDescriptionLength}
           className="border p-2"
         />
         <fieldset className="flex flex-col gap-2">
