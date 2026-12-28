@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ProjectDetails } from "@/components/ProjectDetails";
-import {
-  getProjectBySlug,
-  getProjectPath,
-  getProjects,
-} from "@/lib/projects";
+import { getProjectBySlug, getProjectPath, getProjects } from "@/lib/projects";
 import { feedAlternates, sharedOpenGraph } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -39,15 +35,16 @@ export async function generateMetadata({
 
 function ProjectDetailsSkeleton() {
   return (
-    <div className="page" aria-hidden="true">
-      <div className="page-header">
-        <div className="mx-auto mb-4 h-10 w-72 max-w-full rounded bg-black/10" />
-        <div className="mx-auto h-5 w-96 max-w-full rounded bg-black/10" />
-      </div>
-      <div className="mx-auto max-w-2xl space-y-4">
-        <div className="h-5 w-full rounded bg-black/10" />
-        <div className="h-5 w-4/5 rounded bg-black/10" />
-        <div className="h-10 w-40 rounded bg-black/10" />
+    <div role="status" className="min-h-110 max-w-2xl sm:min-h-96">
+      <span className="sr-only">Loading project details…</span>
+      <div aria-hidden="true" className="space-y-4">
+        <div className="h-5 w-52 rounded bg-black/10" />
+        <div className="h-9 w-4/5 max-w-sm rounded bg-black/10" />
+        <div className="h-6 w-32 rounded bg-black/10" />
+        <div className="space-y-2">
+          <div className="h-4 rounded bg-black/10" />
+          <div className="h-4 w-3/4 rounded bg-black/10" />
+        </div>
       </div>
     </div>
   );
@@ -55,8 +52,10 @@ function ProjectDetailsSkeleton() {
 
 export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   return (
-    <Suspense fallback={<ProjectDetailsSkeleton />}>
-      <ProjectDetails params={params} />
-    </Suspense>
+    <div className="page text-left">
+      <Suspense fallback={<ProjectDetailsSkeleton />}>
+        <ProjectDetails params={params} />
+      </Suspense>
+    </div>
   );
 }
