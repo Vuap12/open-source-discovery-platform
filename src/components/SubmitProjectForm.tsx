@@ -46,40 +46,42 @@ export function SubmitProjectForm() {
           className="border p-2"
         />
         <fieldset className="flex flex-col gap-2">
-          <legend className="font-bold mb-2">What kind of help does the project need?</legend>
-          {helpTypes.map((type) => (
-            <label key={type} className="flex items-center gap-2">
-              <input type="checkbox" name="helpTypes" value={type} />
-              {helpTypeLabels[type]}
+          <legend className="mb-2 font-bold">
+            What kind of help does the project need?
+          </legend>
+          {helpTypes.map((helpType) => (
+            <label key={helpType} className="flex items-center gap-2">
+              <input type="checkbox" name="helpTypes" value={helpType} />
+              {helpTypeLabels[helpType]}
             </label>
           ))}
         </fieldset>
         <label htmlFor="topics" className="font-bold">
-          Topics (comma-separated)
+          Topics
         </label>
+        <p id="topics-help" className="-mt-2 text-sm text-black/70">
+          A few topics, separated by commas, for example: game, music,
+          education.
+        </p>
         <input
           id="topics"
           type="text"
           name="topics"
-          placeholder="e.g. documentation, beginner-friendly, accessibility"
           aria-describedby="topics-help"
           className="border p-2"
         />
-        <p id="topics-help" className="text-sm text-muted">
-          Add a few topics so contributors can find this project by interest.
+        <button
+          type="submit"
+          disabled
+          aria-describedby="submission-status"
+          className="w-50 cursor-not-allowed rounded bg-gray-200 p-2 text-gray-700"
+        >
+          Submit
+        </button>
+        <p id="submission-status" className="text-sm">
+          Submissions open soon.
         </p>
       </div>
-      <p className="text-sm text-muted">
-        Submissions are reviewed before they are listed. You will be able to
-        track the review on GitHub.
-      </p>
-      <button type="submit" disabled className="btn btn-primary">
-        Submit project
-      </button>
-      <p className="text-sm text-muted">
-        Submissions are not open yet — this form is a preview of what will be
-        asked.
-      </p>
     </form>
   );
 }
