@@ -19,13 +19,9 @@ export const metadata: Metadata = {
   alternates: feedAlternates,
   description: siteDescription,
 };
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en-GB"
-      className={`${geistSans.variable} h-full antialiased`}
-    >
+    <html lang="en-GB" className={`${geistSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <SiteHeader />
         <main id="main">{children}</main>
