@@ -35,6 +35,7 @@ export default function Home() {
           This site brings the two together, so small projects find contributors
           and newcomers find somewhere friendly to start.
         </p>
+        <p className="mb-4">Have a small project that needs help?</p>
         <Link href="/submit-project" className="btn">
           Submit a project
         </Link>
